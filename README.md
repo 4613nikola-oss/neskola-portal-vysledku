@@ -1,7 +1,7 @@
 # Portál výsledků náborové hry · IT NeŠkola
 
 **Prototyp portálu, kde výsledky náborové hry srozumitelně vidí student, učitel i tým IT NeŠkoly.**
-Zadání z bootcampu IT NeŠkoly (přijímací řízení), 28. 11. 2026. Autorka: **Nikola Palusková**, UX/UI návrh a prototyp. Doba práce: **3 hodiny** od zadání po poslední úpravu.
+Zadání z bootcampu IT NeŠkoly (přijímací řízení), 28. 11. 2026. Autorka: **Nikola Palusková**, UX/UI návrh a prototyp. Doba práce: **3 hodiny** (13:05–16:00) od zadání po poslední úpravu.
 
 | | |
 |---|---|
