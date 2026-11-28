@@ -32,10 +32,15 @@ window.Data = (() => {
                   : p >= 65 ? { t: 'Silná stránka', c: 'ok' }
                   : p >= 35 ? { t: 'Dobrý základ', c: 'mid' }
                   : { t: 'Prostor k rozvoji', c: 'dev' };
+  /** Barva a štítek podle skóre v % (kolečko i štítek mají stejnou barvu) */
+  const pasmoSkore = v => v >= 85 ? { t: 'Výjimečná silná stránka', c: 'top', b: '#2f5f17' }
+                       : v >= 65 ? { t: 'Silná stránka', c: 'ok', b: '#7ab648' }
+                       : v >= 50 ? { t: 'Dobrý základ', c: 'mid', b: '#e0b43a' }
+                       : { t: 'Prostor k rozvoji', c: 'dev', b: '#e8854a' };
   const pasmoUkolu = s => s >= 90 ? { t: 'Výjimečné', c: 'top' } : s >= 60 ? { t: 'Silné', c: 'ok' } : s >= 50 ? { t: 'Dobré', c: 'mid' } : { t: 'K procvičení', c: 'dev' };
 
   return {
-    KOMPETENCE, AKTY, pasmo, pasmoUkolu,
+    KOMPETENCE, AKTY, pasmo, pasmoSkore, pasmoUkolu,
     BETA_KOD: '1234',          // fiktivní přístupový kód beta verze
     BETA_HRAC: '123402',       // koho kód 1234 otevře
     PRAH_SOUHRNU: 5,           // souhrn třídy až od 5 hráčů (ochrana nezletilých)

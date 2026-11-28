@@ -52,9 +52,9 @@ function rows(items, legend) {
   return items.map((it, n) => `
     <div class="row">
       <div><strong>${esc(it.label)}</strong>${it.sub ? `<br><span class="small muted">${it.sub}</span>` : ''}</div>
-      <div class="track">${it.v != null ? `<div class="fill ${it.cls || ''}" style="width:${it.v}%;animation-delay:${n * .07}s"></div>` : ''}
+      <div class="track">${it.v != null ? `<div class="fill" style="width:${it.v}%;background:${Data.pasmoSkore(it.v).b};animation-delay:${n * .07}s"></div>` : ''}
         ${it.avg != null ? `<div class="avg" style="left:calc(${it.avg}% - 1px)"></div>` : ''}</div>
-      <div class="num">${it.v != null ? esc(it.v + (it.unit ?? ' %')) : '–'}${it.pill ? `<br><span class="pill ${it.pill.c}">${esc(it.pill.t)}</span>` : ''}</div>
+      <div class="num">${it.v != null ? `<div class="ring" style="--p:${it.v};--c:${Data.pasmoSkore(it.v).b};animation-delay:${n * .07}s"><span>${esc(it.v)}<small>%</small></span></div>` : '–'}${it.pill ? `<span class="pill ${it.pill.c}">${esc(it.pill.t)}</span>` : ''}</div>
     </div>`).join('') + (legend || '');
 }
 
@@ -123,10 +123,10 @@ async function vStudent(id) {
         ${radarLegend('ty', 'průměr všech hráčů')}</section>
       <section class="card"><h2>Co výsledek znamená</h2>
         <p class="small muted">Skóre ukazuje, jak ti šly úlohy. Nejde o známku, ale o mapu tvých silných stránek.</p>
-        ${rows(KEYS.map(k => ({ label: K[k].nazev, v: h.kompetence[k].skore, avg: prumer[k], pill: Data.pasmo(h.kompetence[k].percentil),
+        ${rows(KEYS.map(k => ({ label: K[k].nazev, v: h.kompetence[k].skore, avg: prumer[k], pill: Data.pasmoSkore(h.kompetence[k].skore),
           sub: `lepší než ${h.kompetence[k].percentil} % hráčů`, cls: k === top ? 'b' : '' })),
           `<div class="legend"><span><i class="me"></i>tvé skóre</span><span><i class="a"></i>průměr</span></div>`)}
-        <p class="small" style="margin:10px 0 0"><strong>Celkem ${h.celkem.skore} %</strong> · <span class="pill ${Data.pasmo(h.celkem.percentil).c}">${esc(Data.pasmo(h.celkem.percentil).t)}</span></p>
+        <p class="small" style="margin:10px 0 0"><strong>Celkem ${h.celkem.skore} %</strong> · <span class="pill ${Data.pasmoSkore(h.celkem.skore).c}">${esc(Data.pasmoSkore(h.celkem.skore).t)}</span></p>
       </section>
     </div>
     <section class="card" style="margin-top:16px"><h2>Tvoje cesta hrou</h2>${cesta(h)}</section>

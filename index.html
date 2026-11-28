@@ -125,6 +125,16 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
 .cta h2{color:#fff}.cta p{opacity:.9}.btn.light{background:#fff;color:#3e6a22}
 .share{margin-top:16px}
 @media(max-width:600px){.act{grid-template-columns:1fr}.node{min-width:64px}.dot{width:50px;height:50px;font-size:14px}.nodes{background-position:50% 24px}.nn{font-size:12px}.row{grid-template-columns:minmax(0,1fr) auto}}
+
+/* kolečka s procenty */
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.num{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.ring{--p:0;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p) * 1%),var(--soft) 0);animation:ringin 1.1s cubic-bezier(.2,.8,.2,1) both;box-shadow:var(--shadow)}
+.ring span{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;grid-auto-flow:column;align-content:center;justify-content:center;font:700 17px/1 "Roboto Condensed",sans-serif;color:var(--ink)}
+.ring small{font-size:11px;margin-left:1px;font-weight:600}
+@keyframes ringin{from{--p:0}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}}
+.num .pill{margin-top:0}
 @media(max-width:720px){.navl{display:none}.row .track{grid-column:1/-1;order:3}.funnel .row{grid-template-columns:minmax(0,1fr) 4.5em}.hide-m{display:none}.bub{width:calc(var(--s)*.74);height:calc(var(--s)*.74);font-size:12px;padding:6px}.bubbles{gap:6px;min-height:0}.bub b{font-size:18px}}
 @media print{.sim,header.top,.strip,footer,.noprint{display:none!important}.card{box-shadow:none}}
 </style>
