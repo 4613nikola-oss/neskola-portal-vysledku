@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5f17"/><stop offset="1" stop-color="#568a35"/></linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="28" fill="url(#g)"/>
+  <circle cx="1080" cy="60" r="140" fill="#7ab648" opacity=".25"/>
+  <circle cx="1010" cy="250" r="90" fill="#ffd84d" opacity=".18"/>
+  <text x="64" y="92" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#cfe6b8">BOOTCAMP IT NEŠKOLY · PROTOTYP</text>
+  <text x="64" y="158" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="50" font-weight="800" fill="#ffffff">Portál výsledků náborové hry</text>
+  <text x="64" y="210" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#e4f1d8">Od hry k výsledkům, kterým rozumí student, učitel i IT NeŠkola</text>
+  <text x="64" y="256" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#cfe6b8">Nikola Palusková · 28. 11. 2026 · 3 hodiny</text>
+</svg>
