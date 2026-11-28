@@ -302,7 +302,8 @@ async function route() {
 
 function syncBar() {
   const u = Role.kdo();
-  document.getElementById('role').value = u ? (Object.keys(Role.DEMO).find(k => Role.DEMO[k].role === u.role) || '') : '';
+  const aktivni = u ? (Object.keys(Role.DEMO).find(k => Role.DEMO[k].role === u.role) || '') : null;
+  document.querySelectorAll('#roles button').forEach(b => { const on = b.dataset.r === aktivni && b.dataset.r !== ''; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.hidden = b.dataset.r === '' && !u; });
   document.getElementById('who').textContent = u ? u.popis : '';
   const links = !u ? [] : u.role === 'student' ? [['Moje výsledky', '#student-' + u.hracId]]
     : u.role === 'ucitel' ? [['Moje třída', '#' + Role.domov()], ['Škola', '#skola-' + u.skolaId]]
@@ -311,8 +312,9 @@ function syncBar() {
   document.getElementById('nav').innerHTML = links.map(([t, h]) => `<a href="${esc(h)}" class="${location.hash === h ? 'on' : ''}">${esc(t)}</a>`).join('');
 }
 
-document.getElementById('role').addEventListener('change', e => {
-  const v = e.target.value;
+document.getElementById('roles').addEventListener('click', e => {
+  const b = e.target.closest('button[data-r]'); if (!b) return;
+  const v = b.dataset.r;
   if (v) Role.prihlas({ ...Role.DEMO[v] }); else Role.odhlas();
   const cil = '#' + Role.domov();
   if (location.hash === cil) route(); else location.hash = cil;

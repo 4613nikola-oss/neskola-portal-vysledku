@@ -25,11 +25,17 @@ h1,h2,h3{font-family:"Roboto Condensed","Arial Narrow",sans-serif;font-weight:70
 h1{font-size:clamp(30px,6vw,46px)}h2{font-size:clamp(22px,3.4vw,28px)}h3{font-size:19px}
 a{color:var(--gink)}p{margin:0 0 .8em}
 .wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
-.sim{background:light-dark(#2b2b2b,#0b0e0a);color:#f2f2f2;font-size:14px}
-.sim .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:8px}
+.sim{background:#2f5f17;color:#fff;font-size:14px;box-shadow:0 2px 12px rgba(30,60,15,.25)}
+.sim .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:10px}
 .tag{display:inline-block;background:#ffd84d;color:#2b2b2b;font:700 12px/1 "IBM Plex Sans",sans-serif;padding:5px 8px;border-radius:6px}
-.sim select{font:inherit;font-size:16px;background:#3a3a3a;color:#fff;border:1px solid #555;border-radius:8px;padding:6px 10px;min-height:40px}
-.sim .who{opacity:.8}
+.sim .lbl{font-weight:600}
+.roles{display:flex;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.12);padding:4px;border-radius:99px}
+.roles button{min-height:40px;padding:6px 16px;border:0;border-radius:99px;background:transparent;color:#fff;font:600 15px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.roles button:hover{background:rgba(255,255,255,.18)}
+.roles button.on{background:#fff;color:#2f5f17;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.roles button[data-r=""]{opacity:.75;font-weight:500}
+.sim .who{opacity:.85;font-size:13px}
+@media(max-width:600px){.sim .lbl,.sim .who{display:none}.roles{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.roles button{flex:none;padding:6px 12px;font-size:14px}}
 header.top{border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px}
 .logo{display:flex;align-items:center;gap:8px;font:700 26px/1 "Roboto Condensed",sans-serif;color:var(--ink);text-decoration:none}
@@ -145,14 +151,14 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
 <body>
 <div class="sim noprint"><div class="wrap">
   <span class="tag">SIMULACE</span>
-  <label for="role">Zobrazit jako:</label>
-  <select id="role">
-    <option value="">— nepřihlášen —</option>
-    <option value="student">Student</option>
-    <option value="ucitel">Učitel</option>
-    <option value="vedeni">Vedení školy</option>
-    <option value="tym">IT NeŠkola</option>
-  </select>
+  <span class="lbl">Zobrazit jako:</span>
+  <div class="roles" id="roles" role="group" aria-label="Přepnout roli">
+    <button data-r="student">Student</button>
+    <button data-r="ucitel">Učitel</button>
+    <button data-r="vedeni">Vedení školy</button>
+    <button data-r="tym">IT NeŠkola</button>
+    <button data-r="">Odhlásit</button>
+  </div>
   <span class="who" id="who"></span>
 </div></div>
 <header class="top"><div class="wrap">
