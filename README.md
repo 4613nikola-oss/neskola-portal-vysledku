@@ -178,7 +178,7 @@ Portál s výsledky náborové hry dnes slouží jen týmu IT NeŠkoly. **Úkol:
 | ![6](https://img.shields.io/badge/6-7ab648?style=flat-square) | co měří každý úkol, „kde se zasekli a proč“, studium na IT NeŠkole |
 | ![7](https://img.shields.io/badge/7-2f5f17?style=flat-square) | case study a tohle README |
 
-Po každém kole jsem web prošla očima studenta, učitele a IT NeŠkoly a upravila, co nedávalo smysl.
+Po každém kole jsem web prošla očima studenta, učitele a IT NeŠkoly a upravila, co nedávalo smysl. Hotový web jsem nakonec dala vyzkoušet sousedovi na jeho vlastním mobilu, abych ověřila, že vše funguje i na cizím telefonu.
 
 <br>
 
