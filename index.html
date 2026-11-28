@@ -132,6 +132,14 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
 .share{margin-top:16px}
 @media(max-width:600px){.act{grid-template-columns:1fr}.node{min-width:64px}.dot{width:50px;height:50px;font-size:14px}.nodes{background-position:50% 24px}.nn{font-size:12px}.row{grid-template-columns:minmax(0,1fr) auto}}
 
+/* celková pozice */
+.pozice{margin-bottom:0}.pz-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.pz-head h2{margin:0}
+.pozice p{margin:10px 0 18px}
+.scale{position:relative;height:16px;border-radius:99px;background:linear-gradient(90deg,#e8854a,#e0b43a 40%,#7ab648 70%,#2f5f17);margin:34px 14px 6px}
+.you{position:absolute;top:50%;width:26px;height:26px;margin-left:-13px;margin-top:-13px;border-radius:50%;background:#fff;border:5px solid var(--g);box-shadow:var(--shadow);animation:slide 1.2s cubic-bezier(.2,.8,.2,1) both}
+.you span{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;font:700 13px/1 "IBM Plex Sans",sans-serif;padding:5px 9px;border-radius:99px;white-space:nowrap}
+@keyframes slide{from{left:0}}
+.scale-l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);padding:0 4px}
 /* uplatnění */
 .jobs{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .job{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;background:var(--soft);color:var(--gink);font-weight:600;box-shadow:var(--shadow);animation:pop .5s ease both}

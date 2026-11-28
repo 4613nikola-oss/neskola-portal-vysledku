@@ -118,7 +118,15 @@ async function vStudent(id) {
     <div class="bar"></div>
     <h1>Ahoj, ${esc(h.prezdivka)}! Tvoje silná stránka je ${esc(K[top].nazev.toLowerCase())}.</h1>
     <p class="muted">${esc(meta)}</p>
-    <div class="grid g2">
+    <section class="card pozice"><div class="pz-head"><h2>Jak si vedeš celkově</h2>
+        <span class="pill ${Data.pasmo(h.celkem.percentil).c}">${esc(Data.pasmo(h.celkem.percentil).t)}</span></div>
+      <p>Jsi lepší než <strong>${h.celkem.percentil} % hráčů</strong>. Celkové skóre ${h.celkem.skore} %.</p>
+      <div class="scale" role="img" aria-label="Tvoje pozice mezi všemi hráči: lepší než ${h.celkem.percentil} %">
+        <div class="you" style="left:${h.celkem.percentil}%"><span>ty</span></div></div>
+      <div class="scale-l"><span>začátek</span><span>polovina hráčů</span><span>špička</span></div>
+      <p class="small muted" style="margin:8px 0 0">Ukazujeme jen tvou pozici. Jména ani výsledky ostatních nikdo nevidí.</p>
+    </section>
+    <div class="grid g2" style="margin-top:16px">
       <section class="card"><h2>Tvůj profil</h2>${radar([{ vals: prumer, cls: 'avg' }, { vals: ja, cls: 'me' }], 'Paprskový graf tvých kompetencí')}
         ${radarLegend('ty', 'průměr všech hráčů')}</section>
       <section class="card"><h2>Co výsledek znamená</h2>
