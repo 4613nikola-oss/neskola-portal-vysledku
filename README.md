@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/img/banner.svg" alt="Portál výsledků náborové hry" width="100%">
+<a href="https://4613nikola-oss.github.io/neskola-portal-vysledku/"><img src="case-study/slides/slide-1.jpg" alt="Od hry k výsledkům, kterým rozumíš" width="100%"></a>
 
 <br>
 
@@ -13,38 +13,47 @@
 </div>
 
 > [!TIP]
-> **Vyzkoušej portál:** otevři živý web, zadej kód **1234** a v zelené liště nahoře přepínej role Student, Učitel, Vedení školy a IT NeŠkola.
+> $\color{#2f5f17}{\textsf{\textbf{Vyzkoušej portál:}}}$ otevři živý web, zadej kód $\color{#2f5f17}{\textsf{\textbf{1234}}}$ a v zelené liště nahoře přepínej role Student, Učitel, Vedení školy a IT NeŠkola.
 
 > [!NOTE]
-> Všechna data jsou fiktivní. Přihlášení a přepínač rolí jsou **SIMULACE**. Prototyp jsem postavila s pomocí AI (vibecoding v Claude).
+> Všechna data jsou fiktivní. Přihlášení a přepínač rolí jsou $\color{#2f5f17}{\textsf{\textbf{SIMULACE}}}$. Prototyp jsem postavila s pomocí AI (vibecoding v Claude).
 
 <br>
 
 ## Obsah
 
-| | | |
-|:--|:--|:--|
-| 1 · [Zadání](#zadání) | 5 · [Návrh](#návrh) | 9 · [Technické řešení](#technické-řešení) |
-| 2 · [Postup](#postup) | 6 · [Řešení: student](#řešení-student) | 10 · [Iterace](#iterace) |
-| 3 · [Výzkum](#výzkum) | 7 · [Řešení: učitel a IT NeŠkola](#řešení-učitel-a-it-neškola) | 11 · [Co dál](#co-dál) |
-| 4 · [Problém a cíl](#problém-a-cíl) | 8 · [Pravidla a ochrana dat](#pravidla-a-ochrana-dat) | |
+<div align="center">
+
+[![Zadání](https://img.shields.io/badge/1-Zad%C3%A1n%C3%AD%20%E2%86%93-2f5f17?style=for-the-badge)](#zadání)
+[![Postup](https://img.shields.io/badge/2-Postup%20%E2%86%93-2f5f17?style=for-the-badge)](#postup)
+[![Výzkum](https://img.shields.io/badge/3-V%C3%BDzkum%20%E2%86%93-2f5f17?style=for-the-badge)](#výzkum)
+[![Problém a cíl](https://img.shields.io/badge/4-Probl%C3%A9m%20a%20c%C3%ADl%20%E2%86%93-2f5f17?style=for-the-badge)](#problém-a-cíl)
+[![Návrh](https://img.shields.io/badge/5-N%C3%A1vrh%20%E2%86%93-568a35?style=for-the-badge)](#návrh)
+[![Řešení: student](https://img.shields.io/badge/6-%C5%98e%C5%A1en%C3%AD%3A%20student%20%E2%86%93-568a35?style=for-the-badge)](#řešení-student)
+[![Řešení: učitel a IT NeŠkola](https://img.shields.io/badge/7-%C5%98e%C5%A1en%C3%AD%3A%20u%C4%8Ditel%20a%20IT%20Ne%C5%A0kola%20%E2%86%93-568a35?style=for-the-badge)](#řešení-učitel-a-it-neškola)
+[![Pravidla a ochrana dat](https://img.shields.io/badge/8-Pravidla%20a%20ochrana%20dat%20%E2%86%93-568a35?style=for-the-badge)](#pravidla-a-ochrana-dat)
+[![Technické řešení](https://img.shields.io/badge/9-Technick%C3%A9%20%C5%99e%C5%A1en%C3%AD%20%E2%86%93-7ab648?style=for-the-badge)](#technické-řešení)
+[![Iterace](https://img.shields.io/badge/10-Iterace%20%E2%86%93-7ab648?style=for-the-badge)](#iterace)
+[![Co dál](https://img.shields.io/badge/11-Co%20d%C3%A1l%20%E2%86%93-7ab648?style=for-the-badge)](#co-dál)
+
+</div>
 
 <br>
 
 ## Zadání
 
-Portál s výsledky náborové hry dnes slouží jen týmu IT NeŠkoly. **Úkol:** navrhnout a postavit prototyp, ve kterém výsledky srozumitelně uvidí i **studenti** a **učitelé**, každý ve vlastním pohledu.
+Portál s výsledky náborové hry dnes slouží jen týmu IT NeŠkoly. $\color{#2f5f17}{\textsf{\textbf{Úkol:}}}$ navrhnout a postavit prototyp, ve kterém výsledky srozumitelně uvidí i $\color{#2f5f17}{\textsf{\textbf{studenti}}}$ a $\color{#2f5f17}{\textsf{\textbf{učitelé}}}$, každý ve vlastním pohledu.
 
 | Požadavek ze zadání | Jak je splněný | |
 |:--|:--|:--:|
-| **Pohled studenta na mobilu**, přístup z e-mailu | odkaz i QR kód, navrženo nejdřív pro mobil | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
-| **Pohled učitele** se souhrny, bez jmen | jen souhrny, souhrn až od 5 hráčů | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
-| **Přepínač rolí** (simulace) | zelená lišta se štítkem SIMULACE | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
-| **Silné stránky**, ne hodnocení člověka | Silná stránka · Dobrý základ · Prostor k rozvoji | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
-| **Žádný žebříček** jednotlivců | jen vlastní pozice, nikdy jména ostatních | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
-| **Data na jednom místě** | `data.js` | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
-| **Role na jednom místě** | `role.js` | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
-| **Každý pohled má adresu** | `#student-…` `#ucitel-…` `#skola-…` `#tym` | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
+| $\color{#2f5f17}{\textsf{\textbf{Pohled studenta na mobilu}}}$, přístup z e-mailu | odkaz i QR kód, navrženo nejdřív pro mobil | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
+| $\color{#2f5f17}{\textsf{\textbf{Pohled učitele}}}$ se souhrny, bez jmen | jen souhrny, souhrn až od 5 hráčů | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
+| $\color{#2f5f17}{\textsf{\textbf{Přepínač rolí}}}$ (simulace) | zelená lišta se štítkem SIMULACE | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
+| $\color{#2f5f17}{\textsf{\textbf{Silné stránky}}}$, ne hodnocení člověka | Silná stránka · Dobrý základ · Prostor k rozvoji | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
+| $\color{#2f5f17}{\textsf{\textbf{Žádný žebříček}}}$ jednotlivců | jen vlastní pozice, nikdy jména ostatních | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
+| $\color{#2f5f17}{\textsf{\textbf{Data na jednom místě}}}$ | `data.js` | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
+| $\color{#2f5f17}{\textsf{\textbf{Role na jednom místě}}}$ | `role.js` | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
+| $\color{#2f5f17}{\textsf{\textbf{Každý pohled má adresu}}}$ | `#student-…` `#ucitel-…` `#skola-…` `#tym` | ![splněno](https://img.shields.io/badge/spln%C4%9Bno-7ab648?style=flat-square) |
 
 <br>
 
@@ -60,7 +69,7 @@ Portál s výsledky náborové hry dnes slouží jen týmu IT NeŠkoly. **Úkol:
 | ![4](https://img.shields.io/badge/4-Prototyp-568a35?style=flat-square) | web jsem postavila s pomocí AI a průběžně upravovala |
 | ![5](https://img.shields.io/badge/5-Zve%C5%99ejn%C4%9Bn%C3%AD-7ab648?style=flat-square) | GitHub Pages, odkaz a QR kód pro kohokoli |
 
-**Kde je co uložené:** ![Miro](https://img.shields.io/badge/Miro-brainstorming-5f665a?style=flat-square) ![GitHub](https://img.shields.io/badge/GitHub-k%C3%B3d%2C%20data%2C%20prezentace-5f665a?style=flat-square) ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-%C5%BEiv%C3%BD%20web-5f665a?style=flat-square)
+$\color{#2f5f17}{\textsf{\textbf{Kde je co uložené:}}}$ ![Miro](https://img.shields.io/badge/Miro-brainstorming-5f665a?style=flat-square) ![GitHub](https://img.shields.io/badge/GitHub-k%C3%B3d%2C%20data%2C%20prezentace-5f665a?style=flat-square) ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-%C5%BEiv%C3%BD%20web-5f665a?style=flat-square)
 
 <br>
 
@@ -78,7 +87,7 @@ Portál s výsledky náborové hry dnes slouží jen týmu IT NeŠkoly. **Úkol:
 <!-- Screenshoty z Miro boardu: přidej je do docs/miro/ a odkomentuj řádek níže -->
 <!-- <img src="docs/miro/brainstorming.png" alt="Brainstorming v Miru" width="100%"> -->
 
-**Z e-mailu s výsledky** (podrobně v [SCHEMA.md](SCHEMA.md)): 5 kompetencí se skóre a percentilem · 3 akty a 11 úkolů · registrace, dohrání a čistý čas hraní.
+$\color{#2f5f17}{\textsf{\textbf{Z e-mailu s výsledky}}}$ (podrobně v [SCHEMA.md](SCHEMA.md)): 5 kompetencí se skóre a percentilem · 3 akty a 11 úkolů · registrace, dohrání a čistý čas hraní.
 
 <br>
 
@@ -87,13 +96,13 @@ Portál s výsledky náborové hry dnes slouží jen týmu IT NeŠkoly. **Úkol:
 <img src="case-study/slides/slide-4.jpg" alt="Problém a cíl" width="100%">
 
 > [!WARNING]
-> **Problém:** student dostal e-mail s výsledkem, ale nevěděl, v čem se zlepšit, jak si vede celkově, ani jestli nezměnit obor. Učitelé výsledky neviděli vůbec.
+> $\color{#2f5f17}{\textsf{\textbf{Problém:}}}$ student dostal e-mail s výsledkem, ale nevěděl, v čem se zlepšit, jak si vede celkově, ani jestli nezměnit obor. Učitelé výsledky neviděli vůbec.
 
 > [!TIP]
-> **Cíl:**
-> - **Žák** vidí, jak si vede celkově a kde se může uplatnit.
-> - **Učitel** vidí slabiny třídy a ví, jak zlepšit hodiny, aby žáci po škole našli práci.
-> - **Po dohrání hry** může student studovat na IT NeŠkole a získat praxi na projektech pro firmy.
+> $\color{#2f5f17}{\textsf{\textbf{Cíl:}}}$
+> - $\color{#2f5f17}{\textsf{\textbf{Žák}}}$ vidí, jak si vede celkově a kde se může uplatnit.
+> - $\color{#2f5f17}{\textsf{\textbf{Učitel}}}$ vidí slabiny třídy a ví, jak zlepšit hodiny, aby žáci po škole našli práci.
+> - $\color{#2f5f17}{\textsf{\textbf{Po dohrání hry}}}$ může student studovat na IT NeŠkole a získat praxi na projektech pro firmy.
 
 <br>
 
@@ -101,7 +110,7 @@ Portál s výsledky náborové hry dnes slouží jen týmu IT NeŠkoly. **Úkol:
 
 <img src="case-study/slides/slide-5.jpg" alt="Návrh" width="100%">
 
-**Jeden portál, tři pohledy:** e-mail → odkaz nebo QR kód → kód → pohled podle role.
+$\color{#2f5f17}{\textsf{\textbf{Jeden portál, tři pohledy:}}}$ e-mail → odkaz nebo QR kód → kód → pohled podle role.
 
 | Pohled | Adresa | Co vidí |
 |:--|:--|:--|
@@ -122,7 +131,7 @@ Portál s výsledky náborové hry dnes slouží jen týmu IT NeŠkoly. **Úkol:
 | ![Rozumí výsledku](https://img.shields.io/badge/Rozum%C3%AD%20v%C3%BDsledku-568a35?style=flat-square) | paprskový graf proti průměru · procenta v barevných kolečkách · cesta hrou po 11 úkolech |
 | ![Ví, co dál](https://img.shields.io/badge/V%C3%AD%2C%20co%20d%C3%A1l-2f5f17?style=flat-square) | 3 kroky ke zlepšení s odkazy · obory, kde se uplatní · nabídka studia na IT NeŠkole |
 
-**Barvy koleček podle procent:** ![pod 50 %](https://img.shields.io/badge/pod%2050%20%25-e8854a?style=flat-square) ![od 50 %](https://img.shields.io/badge/od%2050%20%25-e0b43a?style=flat-square) ![od 65 %](https://img.shields.io/badge/od%2065%20%25-7ab648?style=flat-square) ![od 85 %](https://img.shields.io/badge/od%2085%20%25-2f5f17?style=flat-square)
+$\color{#2f5f17}{\textsf{\textbf{Barvy koleček podle procent:}}}$ ![pod 50 %](https://img.shields.io/badge/pod%2050%20%25-e8854a?style=flat-square) ![od 50 %](https://img.shields.io/badge/od%2050%20%25-e0b43a?style=flat-square) ![od 65 %](https://img.shields.io/badge/od%2065%20%25-7ab648?style=flat-square) ![od 85 %](https://img.shields.io/badge/od%2085%20%25-2f5f17?style=flat-square)
 
 <br>
 
@@ -132,19 +141,19 @@ Portál s výsledky náborové hry dnes slouží jen týmu IT NeŠkoly. **Úkol:
 
 | ![Učitel](https://img.shields.io/badge/U%C4%8Ditel-568a35?style=flat-square) | ![IT NeŠkola](https://img.shields.io/badge/IT%20Ne%C5%A0kola-2f5f17?style=flat-square) |
 |:--|:--|
-| kolik žáků hrálo, dohrálo a **otevřelo, ale nedohrálo** | nábor podle škol a veřejnosti |
+| kolik žáků hrálo, dohrálo a $\color{#2f5f17}{\textsf{\textbf{otevřelo, ale nedohrálo}}}$ | nábor podle škol a veřejnosti |
 | v čem je třída silná proti průměru škol | průchod hrou po úkolech |
-| u každého úkolu **co měří** a jak ho třída zvládla | **rozklik skupiny: kde se zasekli a proč** |
-| **Jak zlepšit hodiny** a podklad na třídnickou hodinu | náhled, jak portál vidí student a učitel |
+| u každého úkolu $\color{#2f5f17}{\textsf{\textbf{co měří}}}$ a jak ho třída zvládla | $\color{#2f5f17}{\textsf{\textbf{rozklik skupiny: kde se zasekli a proč}}}$ |
+| $\color{#2f5f17}{\textsf{\textbf{Jak zlepšit hodiny}}}$ a podklad na třídnickou hodinu | náhled, jak portál vidí student a učitel |
 
 <br>
 
 ## Pravidla a ochrana dat
 
 > [!IMPORTANT]
-> - Mezi hráči jsou nezletilí: **učitel vidí jen souhrny**, souhrn třídy až **od 5 hráčů**.
-> - **Žádný žebříček** jednotlivců v žádném pohledu.
-> - Výsledky jsou **silné stránky a tipy**, ne hodnocení člověka.
+> - Mezi hráči jsou nezletilí: $\color{#2f5f17}{\textsf{\textbf{učitel vidí jen souhrny}}}$, souhrn třídy až $\color{#2f5f17}{\textsf{\textbf{od 5 hráčů}}}$.
+> - $\color{#2f5f17}{\textsf{\textbf{Žádný žebříček}}}$ jednotlivců v žádném pohledu.
+> - Výsledky jsou $\color{#2f5f17}{\textsf{\textbf{silné stránky a tipy}}}$, ne hodnocení člověka.
 > - Každý student vidí jen svůj výsledek. V repozitáři jsou jen fiktivní data.
 
 <br>
@@ -155,14 +164,14 @@ Portál s výsledky náborové hry dnes slouží jen týmu IT NeŠkoly. **Úkol:
 |:--|:--|
 | `index.html` | vzhled a styly v barvách IT NeŠkoly |
 | `app.js` | pohledy a adresy |
-| `data.js` | **jediné** místo načítání dat, kompetence, úkoly, obory, odkazy |
-| `role.js` | **jediné** místo pravidel, kdo co vidí |
+| `data.js` | $\color{#2f5f17}{\textsf{\textbf{jediné}}}$ místo načítání dat, kompetence, úkoly, obory, odkazy |
+| `role.js` | $\color{#2f5f17}{\textsf{\textbf{jediné}}}$ místo pravidel, kdo co vidí |
 | `data.json` | fiktivní data: 42 hráčů, 2 školy, 4 třídy, veřejnost |
 | `SCHEMA.md` | popis dat a předpoklady |
 | `case-study/` | case study do portfolia |
 
 > [!NOTE]
-> **Připraveno na napojení:** stačí vyměnit `data.js` za skutečné API a do `role.js` připojit skutečné přihlášení. Pohledy v `app.js` zůstanou beze změny.
+> $\color{#2f5f17}{\textsf{\textbf{Připraveno na napojení:}}}$ stačí vyměnit `data.js` za skutečné API a do `role.js` připojit skutečné přihlášení. Pohledy v `app.js` zůstanou beze změny.
 
 <br>
 
@@ -192,7 +201,7 @@ Po každém kole jsem web prošla očima studenta, učitele a IT NeŠkoly a upra
 
 <div align="center">
 
-**Nikola Palusková** · nikola.paluskova@seznam.cz
+$\color{#2f5f17}{\textsf{\textbf{Nikola Palusková}}}$ · nikola.paluskova@seznam.cz
 
 <sub>Přiřazení úkolů ke kompetencím, hranice štítků, odkazy a obory jsou můj odhad (v e-mailu nejsou). Najdeš je v `data.js`.</sub>
 
