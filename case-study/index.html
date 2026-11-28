@@ -57,7 +57,7 @@ footer{padding:22px 0;color:var(--mute);font-size:14px;text-align:center}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.qrcard{animation:none}}
 </style>
 </head>
-<body>
+<body id="top">
 
 <header class="hero"><div class="wrap hero-grid">
   <div>
@@ -141,5 +141,11 @@ footer{padding:22px 0;color:var(--mute);font-size:14px;text-align:center}
  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'))}
  else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))}}
 </script>
+<nav class="navbar" aria-label="Navigace"><a class="nb" id="zpet" href="https://claude.ai/artifact/6iQ5b7hYBFLDb8fp42mgLN">← Zpět do portfolia</a><a class="nb" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">↑ Nahoru</a></nav>
+<style>.navbar{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:10px;padding:0 max(16px,env(safe-area-inset-left,0px));z-index:50;pointer-events:none}
+.nb{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:999px;background:rgba(47,95,23,.92);color:#fff;font-weight:900;font-size:15px;text-decoration:none;border:2px solid rgba(255,255,255,.7);box-shadow:0 10px 26px rgba(0,0,0,.25);backdrop-filter:blur(6px);transition:transform .2s,background .2s}
+.nb:hover{transform:translateY(-2px);background:#3d7a1f}.nb:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
+body{padding-bottom:80px}</style>
+<script>(function(){try{var z=new URLSearchParams(location.search).get('zpet');if(z&&/^https:\/\//.test(z))document.getElementById('zpet').href=z}catch(e){}})()</script>
 </body>
 </html>
