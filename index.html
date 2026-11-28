@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Výsledky náborové hry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Roboto+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: přátelský, povzbudivý, věcný – mluví k teenagerům i učitelům, nikdy nehodnotí člověka
+   IDEA: výsledkový list z náborové hry – „mapa tvých silných stránek“, ne vysvědčení
+   PICTURE: bubliny kompetencí – velikost = výsledek, nejsilnější svítí zeleně
+   COLOUR and TYPE: IT NeŠkola – zelená #568A35 (tlačítka), světlá zelená #7AB648 (akcent), světle zelený pruh; Roboto Condensed + IBM Plex Sans
+   LAYOUT: lišta SIMULACE nahoře, hlavička jako web NeŠkoly, pohled studenta mobile-first v jednom sloupci */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#141a12);--soft:light-dark(#eff5ea,#1d2719);--card:light-dark(#ffffff,#1b2318);
+ --ink:light-dark(#333333,#e8eee4);--mute:light-dark(#62685e,#a7b2a1);--line:light-dark(#dfe6d8,#2d3a28);
+ --g:light-dark(#568a35,#8cc35d);--g2:#7ab648;--gbtn:#568a35;--gink:light-dark(#3e6a22,#a9d982);
+ --warn:light-dark(#9a5b00,#f0b45c);--warnbg:light-dark(#fff4e0,#33270f);
+ --shadow:0 6px 24px light-dark(rgba(40,60,30,.09),rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Roboto Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,46px)}h2{font-size:clamp(22px,3.4vw,28px)}h3{font-size:19px}
+a{color:var(--gink)}p{margin:0 0 .8em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.sim{background:light-dark(#2b2b2b,#0b0e0a);color:#f2f2f2;font-size:14px}
+.sim .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:8px}
+.tag{display:inline-block;background:#ffd84d;color:#2b2b2b;font:700 12px/1 "IBM Plex Sans",sans-serif;padding:5px 8px;border-radius:6px}
+.sim select{font:inherit;font-size:16px;background:#3a3a3a;color:#fff;border:1px solid #555;border-radius:8px;padding:6px 10px;min-height:40px}
+.sim .who{opacity:.8}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px}
+.logo{display:flex;align-items:center;gap:8px;font:700 26px/1 "Roboto Condensed",sans-serif;color:var(--ink);text-decoration:none}
+.logo b{display:inline-grid;place-items:center;width:38px;height:34px;border:3px solid var(--mute);border-right:0;border-bottom:0;color:var(--g2);font-size:20px}
+.navl{display:flex;gap:18px;font:600 17px "Roboto Condensed",sans-serif}
+.navl a{color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}
+.navl a.on{border-color:var(--g2)}
+.strip{background:var(--soft);border-bottom:1px solid var(--line)}
+.strip .wrap{padding-block:12px;font-size:15px}.strip strong.k{color:var(--gink);font-family:"Roboto Condensed";font-size:17px;margin-right:12px}
+main{padding:clamp(24px,4vw,48px) 0 64px}
+.bar{width:120px;height:5px;background:var(--g2);margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;background:var(--gbtn);color:#fff;border:0;border-radius:2px;font:700 18px "Roboto Condensed",sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gink);text-decoration:underline;padding-inline:4px}
+.btn:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.kpi .n{font:700 clamp(30px,5vw,42px)/1 "Roboto Condensed",sans-serif;color:var(--gink)}.kpi .l{color:var(--mute);font-size:14px}
+.muted{color:var(--mute)}.small{font-size:14px}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--gink)}
+.pill.dev{background:var(--warnbg);color:var(--warn)}
+/* bubliny */
+.bubbles{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:18px 6px;min-height:230px}
+.bub{width:var(--s);height:var(--s);display:grid;place-items:center;text-align:center;border-radius:50%;background:var(--soft);color:var(--ink);font-weight:600;font-size:13px;line-height:1.15;padding:10px;box-shadow:var(--shadow);animation:pop .6s ease both}
+.bub.top{background:var(--g);color:#fff}.bub.top b{color:#fff}.bub b{display:block;font:700 22px "Roboto Condensed";color:var(--gink)}
+.bub.none{background:transparent;border:2px dashed var(--line);box-shadow:none;color:var(--mute)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bub{animation:none}}
+/* řádky kompetencí */
+.row{display:grid;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.track{position:relative;height:14px;background:var(--soft);border-radius:99px}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--g2);border-radius:99px}
+.fill.b{background:var(--g)}
+.avg{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--ink);border-radius:2px}
+.num{text-align:right;font-weight:600;white-space:nowrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:8px;border-radius:4px;background:var(--g2);margin-right:6px;vertical-align:middle}
+.legend i.a{width:3px;height:14px;background:var(--ink)}.legend i.b{background:var(--g)}
+.tipbox{background:var(--soft);border-radius:14px;padding:18px 20px}
+.tipbox h3{color:var(--gink)}
+.note{border-left:4px solid var(--warn);background:var(--warnbg);padding:14px 18px;border-radius:0 12px 12px 0}
+.steps{display:flex;gap:8px;margin:12px 0}.steps span{flex:1;height:10px;border-radius:99px;background:var(--line)}.steps span.on{background:var(--g2)}
+.funnel .row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.5em}
+.share{border:2px solid var(--g2);border-radius:18px;padding:22px;background:linear-gradient(160deg,var(--soft),var(--card))}
+.switch{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600}
+.switch input{width:22px;height:22px;accent-color:var(--gbtn)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute);font-weight:600}td.r,th.r{text-align:right}
+.mail{max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.mail .hd{background:var(--soft);padding:14px 20px;font-size:14px;color:var(--mute)}.mail .bd{padding:22px}
+#qr{display:inline-block;background:#fff;padding:10px;border-radius:10px}
+.linkbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.linkbox code{background:var(--soft);padding:8px 10px;border-radius:8px;overflow-wrap:anywhere;font-size:13px;flex:1 1 220px}
+.login{max-width:460px;margin:0 auto}
+.login input{width:100%;font:16px inherit;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin:8px 0 14px}
+.demo{display:grid;gap:8px;margin-top:14px}
+.demo button{min-height:48px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 16px "IBM Plex Sans";cursor:pointer}
+.demo button:hover{border-color:var(--g2)}
+.preview{background:#ffd84d;color:#2b2b2b;font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;margin-bottom:18px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:13px}
+.hide-m{}
+
+/* radar */
+.radar{width:100%;max-width:420px;display:block;margin:4px auto 0;overflow:visible}
+.rg{fill:none;stroke:var(--line);stroke-width:1}
+.rl{font:600 14px "IBM Plex Sans",sans-serif;fill:var(--mute)}
+.rp{stroke-width:2.5;stroke-linejoin:round}
+.rp.me{fill:light-dark(rgba(122,182,72,.32),rgba(140,195,93,.28));stroke:var(--g)}
+.rp.avg{fill:none;stroke:var(--ink);stroke-dasharray:5 4;stroke-width:1.6;opacity:.6}
+.rd{fill:var(--g);stroke:var(--card);stroke-width:2}
+.grow{animation:grow 1s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes grow{from{transform:scale(0);opacity:0}}
+.fill{transform-origin:left;animation:fillin 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fillin{from{transform:scaleX(0)}}
+.legend i.me{background:var(--g2)}.legend i.av{width:16px;height:0;border-top:2px dashed var(--ink);border-radius:0;background:none}
+.legend i.k-top{background:#2f5f17}.legend i.k-ok{background:var(--g2)}.legend i.k-mid{background:#e9c46a}.legend i.k-dev{background:#e8954a}
+/* pills */
+.pill.top{background:#2f5f17;color:#fff}.pill.ok{background:light-dark(#e3f0d6,#2a3b20);color:var(--gink)}
+.pill.mid{background:light-dark(#fbf0cf,#3a3216);color:light-dark(#7a5b00,#f0d27a)}.pill.dev{background:var(--warnbg);color:var(--warn)}
+.num .pill{margin-top:4px;font-size:11.5px;white-space:nowrap}
+.row{grid-template-columns:minmax(0,12em) minmax(0,1fr) auto}
+/* cesta hrou */
+.journey{display:grid;gap:14px}
+.act{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;align-items:center}
+.actname{font:700 16px "Roboto Condensed";color:var(--gink)}
+.nodes{display:flex;gap:4px;background:linear-gradient(var(--g2),var(--g2)) no-repeat 50% 28px/75% 4px}
+.node{flex:1 1 0;min-width:74px;display:grid;justify-items:center;text-align:center;position:relative;animation:pop .5s ease both}
+.dot{position:relative;z-index:1;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:700 16px "Roboto Condensed";background:var(--soft);color:var(--ink);box-shadow:var(--shadow);border:3px solid var(--card)}
+.node.top .dot{background:#2f5f17;color:#fff}.node.ok .dot{background:var(--g2);color:#fff}
+.node.mid .dot{background:#e9c46a;color:#3b2f00}.node.dev .dot{background:#e8954a;color:#fff}
+.node.lock .dot{background:transparent;border:2px dashed var(--mute);box-shadow:none;color:var(--mute)}
+.nn{overflow-wrap:anywhere;padding:0 2px;font-weight:600;font-size:13px;margin-top:6px;line-height:1.2}.nt{font-size:11.5px;color:var(--mute)}
+.tipbox.warm{background:var(--warnbg)}.tipbox.warm h3{color:var(--warn)}
+.cta{margin-top:16px;background:var(--gbtn);color:#fff;border-radius:14px;padding:clamp(22px,4vw,36px);text-align:center}
+.cta h2{color:#fff}.cta p{opacity:.9}.btn.light{background:#fff;color:#3e6a22}
+.share{margin-top:16px}
+@media(max-width:600px){.act{grid-template-columns:1fr}.node{min-width:64px}.dot{width:50px;height:50px;font-size:14px}.nodes{background-position:50% 24px}.nn{font-size:12px}.row{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:720px){.navl{display:none}.row .track{grid-column:1/-1;order:3}.funnel .row{grid-template-columns:minmax(0,1fr) 4.5em}.hide-m{display:none}.bub{width:calc(var(--s)*.74);height:calc(var(--s)*.74);font-size:12px;padding:6px}.bubbles{gap:6px;min-height:0}.bub b{font-size:18px}}
+@media print{.sim,header.top,.strip,footer,.noprint{display:none!important}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="sim noprint"><div class="wrap">
+  <span class="tag">SIMULACE</span>
+  <label for="role">Zobrazit jako:</label>
+  <select id="role">
+    <option value="">— nepřihlášen —</option>
+    <option value="student">Student</option>
+    <option value="ucitel">Učitel</option>
+    <option value="vedeni">Vedení školy</option>
+    <option value="tym">IT NeŠkola</option>
+  </select>
+  <span class="who" id="who"></span>
+</div></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#prihlaseni" aria-label="IT NeŠkola – výsledky"><b>It</b>NeŠkola</a>
+  <nav class="navl" id="nav"></nav>
+</div></header>
+<div class="strip"><div class="wrap"><strong class="k">Výsledky hry</strong>Prototyp portálu výsledků náborové hry. Všechna data jsou fiktivní.</div></div>
+<main><div class="wrap" id="app"><p class="muted">Načítám…</p></div></main>
+<footer><div class="wrap">Prototyp – fiktivní data, přihlášení je simulované. Data: <code>data.js</code> · Oprávnění: <code>role.js</code> · Pohledy: <code>app.js</code></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="data.js"></script>
+<script src="role.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
