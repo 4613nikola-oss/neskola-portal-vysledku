@@ -106,7 +106,7 @@ async function vStudent(id) {
       <p class="muted">${esc(meta)}</p>
       <section class="card"><h2>Tvoje cesta hrou</h2>${cesta(h)}</section>
       <div class="grid g2" style="margin-top:16px">
-        <section class="tipbox"><h3>Už teď víme</h3><p>Zatím ti nejvíc jde <strong>${esc(K[top].nazev.toLowerCase())}</strong>. ${esc(K[top].silna)}</p>
+        <section class="tipbox"><h3>Už teď víme</h3><p>Zatím ti nejvíc jde <strong class="hl">${esc(K[top].nazev.toLowerCase())}</strong>. ${esc(K[top].silna)}</p>
           <p class="small muted">Výsledek je předběžný. Celý obrázek uvidíš po dohrání.</p></section>
         <section class="card"><h3>Co ti chybí</h3><p>Pokračuješ úkolem <strong>${esc(dalsi[1])}</strong>. Zbývá ${VSECHNY_UKOLY.length - done} úkolů.</p>
           <a class="btn" href="#">Pokračovat ve hře</a> ${simTag}</section>
@@ -115,7 +115,7 @@ async function vStudent(id) {
 
     return preview() + `
     <div class="bar"></div>
-    <h1>Ahoj, ${esc(h.prezdivka)}! Tvoje silná stránka je ${esc(K[top].nazev.toLowerCase())}.</h1>
+    <h1>Ahoj, ${esc(h.prezdivka)}! Tvoje silná stránka je <span class="hl">${esc(K[top].nazev.toLowerCase())}</span>.</h1>
     <p class="muted">${esc(meta)}</p>
     <section class="card pozice"><div class="pz-head"><h2>Jak si vedeš celkově</h2>
         <span class="pill ${Data.pasmo(h.celkem.percentil).c}">${esc(Data.pasmo(h.celkem.percentil).t)}</span></div>
@@ -151,8 +151,9 @@ async function vStudent(id) {
           <div class="jobs">${o.pozice.map(j => `<span class="job">${esc(j)}</span>`).join('')}</div>
           <a class="lnk" href="${esc(o.odkaz[1])}" target="_blank" rel="noopener">${esc(o.odkaz[0])} ↗</a></div>`; }).join('')}</div>
     </section>
-    <section class="cta"><h2>Chceš se v IT posunout dál? Přidej se do řad IT NeŠkoly!</h2>
-      <p>Na bootcampu si vyzkoušíš práci v týmu na skutečném zadání.</p><a class="btn light" href="#">Přihlásit se na bootcamp</a> ${simTag}</section>`;
+    <section class="cta"><h2>Hru máš dohranou. Můžeš studovat na IT NeŠkole!</h2>
+      <p>Naučíš se IT a získáš praxi na skutečných projektech pro firmy, třeba ARICOMA, ICZ nebo SATT.</p>
+      <a class="btn light" href="#">Přihlásit se ke studiu</a> ${simTag}</section>`;
 }
 
 /* ---------- sdílená karta ---------- */
