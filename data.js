@@ -17,14 +17,29 @@ window.Data = (() => {
     analyticke:   { nazev: 'Analytické myšlení',  kratce: 'Analýza',    silna: 'V datech a detailech vidíš souvislosti.',         tip: 'Udělej si v Google Sheets tabulku vlastních výdajů a graf.' }
   };
 
-  /** Kde se může žák s danou silnou stránkou uplatnit (předpoklad) */
-  const UPLATNENI = {
-    logicke: ['Programátor/ka', 'Tester/ka softwaru'],
-    reseni: ['Vývojář/ka', 'IT podpora'],
-    zodpovednost: ['Projektový manažer/ka', 'Tester/ka softwaru'],
-    uceni: ['Junior vývojář/ka', 'IT podpora'],
-    analyticke: ['Datový analytik/čka', 'Business analytik/čka']
+  /** Konkrétní kroky, jak se v kompetenci zlepšit, a odkazy (předpoklad – doplní IT NeŠkola) */
+  const ZLEPSENI = {
+    logicke:      { kroky: ['Každý den 10 minut logických hádanek.', 'Zkus si naprogramovat jednoduchou hru s pravidly.', 'Vysvětli kamarádovi postup, jak jsi úlohu vyřešil(a).'],
+                    odkazy: [['Khan Academy: algoritmy', 'https://cs.khanacademy.org/computing/computer-science/algorithms'], ['Code.org: hodina kódu', 'https://code.org/learn']] },
+    reseni:       { kroky: ['Než začneš, napiš si plán ve 3 krocích.', 'Velký problém rozděl na menší části.', 'Když se zasekneš, zkus jiný postup, ne stejný znovu.'],
+                    odkazy: [['CodinGame: úlohy jako hra', 'https://www.codingame.com/start'], ['Khan Academy: informatika', 'https://cs.khanacademy.org/computing']] },
+    zodpovednost: { kroky: ['Piš si úkoly a termíny do jednoho seznamu.', 'Pracuj v blocích 25 minut bez telefonu.', 'Na konci týdne si zkontroluj, co jsi dotáhl(a).'],
+                    odkazy: [['Trello: plánování úkolů', 'https://trello.com'], ['Technika Pomodoro', 'https://cs.wikipedia.org/wiki/Technika_Pomodoro']] },
+    uceni:        { kroky: ['Po každém nezdaru si zapiš jednu věc, kterou uděláš jinak.', 'Zkus se naučit něco nového za 20 minut a hned to použij.', 'Ptej se, když něčemu nerozumíš.'],
+                    odkazy: [['Khan Academy', 'https://cs.khanacademy.org'], ['Czechitas: kurzy IT', 'https://www.czechitas.cz']] },
+    analyticke:   { kroky: ['Udělej si tabulku vlastních výdajů a graf.', 'U zprávy s čísly si zkus najít, co z nich opravdu plyne.', 'Porovnávej data ze dvou zdrojů.'],
+                    odkazy: [['Kaggle Learn: data zdarma', 'https://www.kaggle.com/learn'], ['Google Sheets', 'https://sheets.google.com']] }
   };
+
+  /** V jakém oboru se žák s danou silnou stránkou uplatní (předpoklad) */
+  const OBORY = {
+    logicke:      { obor: 'Programování a vývoj', pozice: ['Programátor/ka', 'Tester/ka softwaru'], odkaz: ['Jak začít s programováním', 'https://code.org/learn'] },
+    reseni:       { obor: 'Vývoj a IT podpora', pozice: ['Vývojář/ka', 'IT podpora'], odkaz: ['Cisco akademie: IT základy', 'https://www.netacad.com'] },
+    zodpovednost: { obor: 'Testování a řízení projektů', pozice: ['Tester/ka softwaru', 'Projektový manažer/ka'], odkaz: ['Czechitas: testování', 'https://www.czechitas.cz'] },
+    uceni:        { obor: 'IT podpora a junior vývoj', pozice: ['IT podpora', 'Junior vývojář/ka'], odkaz: ['Khan Academy: informatika', 'https://cs.khanacademy.org/computing'] },
+    analyticke:   { obor: 'Data a analýza', pozice: ['Datový analytik/čka', 'Business analytik/čka'], odkaz: ['Kaggle Learn: data zdarma', 'https://www.kaggle.com/learn'] }
+  };
+  const UPLATNENI = Object.fromEntries(Object.entries(OBORY).map(([k, v]) => [k, v.pozice]));
 
   /** 3 akty a 11 úkolů hry */
   const AKTY = [
@@ -49,7 +64,7 @@ window.Data = (() => {
   const pasmoUkolu = s => s >= 90 ? { t: 'Výjimečné', c: 'top' } : s >= 60 ? { t: 'Silné', c: 'ok' } : s >= 50 ? { t: 'Dobré', c: 'mid' } : { t: 'K procvičení', c: 'dev' };
 
   return {
-    KOMPETENCE, UPLATNENI, AKTY, pasmo, pasmoSkore, pasmoUkolu,
+    KOMPETENCE, ZLEPSENI, OBORY, UPLATNENI, AKTY, pasmo, pasmoSkore, pasmoUkolu,
     BETA_KOD: '1234',          // fiktivní přístupový kód beta verze
     BETA_HRAC: '123402',       // koho kód 1234 otevře
     PRAH_SOUHRNU: 5,           // souhrn třídy až od 5 hráčů (ochrana nezletilých)

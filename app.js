@@ -113,8 +113,7 @@ async function vStudent(id) {
       </div>`;
   }
 
-  const sdilena = kartaSdilena.has(id);
-  return preview() + `
+    return preview() + `
     <div class="bar"></div>
     <h1>Ahoj, ${esc(h.prezdivka)}! Tvoje silná stránka je ${esc(K[top].nazev.toLowerCase())}.</h1>
     <p class="muted">${esc(meta)}</p>
@@ -139,22 +138,21 @@ async function vStudent(id) {
     </div>
     <section class="card" style="margin-top:16px"><h2>Tvoje cesta hrou</h2>${cesta(h)}</section>
     <div class="grid g2" style="margin-top:16px">
-      <section class="tipbox"><h3>Silné stránky</h3><p><strong>${esc(K[top].nazev)}:</strong> ${esc(K[top].silna)}</p>
+      <section class="tipbox"><h3>Tvoje silné stránky</h3><p><strong>${esc(K[top].nazev)}:</strong> ${esc(K[top].silna)}</p>
         <p style="margin:0"><strong>${esc(K[por[1]].nazev)}:</strong> ${esc(K[por[1]].silna)}</p></section>
-      <section class="tipbox warm"><h3>Prostor ke zlepšení</h3><p><strong>${esc(K[slaba].nazev)}:</strong> ${esc(K[slaba].tip)}</p></section>
+      <section class="tipbox warm"><h3>Jak se zlepšit: ${esc(K[slaba].nazev.toLowerCase())}</h3>
+        <ol class="kroky">${Data.ZLEPSENI[slaba].kroky.map(k => `<li>${esc(k)}</li>`).join('')}</ol>
+        <div class="links">${Data.ZLEPSENI[slaba].odkazy.map(([t, u]) => `<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></section>
     </div>
-    <section class="card" style="margin-top:16px"><h2>Kde se můžeš uplatnit</h2>
-      <p class="small muted">Podle tvých dvou nejsilnějších stránek. Je to inspirace, ne verdikt.</p>
-      <div class="jobs">${[...new Set([...Data.UPLATNENI[top], ...Data.UPLATNENI[por[1]]])].map(j => `<span class="job">${esc(j)}</span>`).join('')}</div>
+    <section class="card" style="margin-top:16px"><h2>V jakém oboru se uplatníš</h2>
+      <p class="small muted">Podle tvých dvou nejsilnějších stránek. Studuješ něco jiného? Tohle je jedna z cest, kam můžeš jít nebo změnit obor.</p>
+      <div class="grid g2 obory">${[top, por[1]].map(k => { const o = Data.OBORY[k]; return `
+        <div class="obor"><h3>${esc(o.obor)}</h3><p class="small">Sedí ti, protože ti jde <strong>${esc(K[k].nazev.toLowerCase())}</strong>.</p>
+          <div class="jobs">${o.pozice.map(j => `<span class="job">${esc(j)}</span>`).join('')}</div>
+          <a class="lnk" href="${esc(o.odkaz[1])}" target="_blank" rel="noopener">${esc(o.odkaz[0])} ↗</a></div>`; }).join('')}</div>
     </section>
     <section class="cta"><h2>Chceš se v IT posunout dál? Přidej se do řad IT NeŠkoly!</h2>
-      <p>Na bootcampu si vyzkoušíš práci v týmu na skutečném zadání.</p><a class="btn light" href="#">Přihlásit se na bootcamp</a> ${simTag}</section>
-    <section class="share"><h3>Sdílej, jen když chceš</h3>
-      <p class="small">Bez tvého kliknutí nikdo tvůj výsledek nevidí. Ani učitel.</p>
-      <label class="switch"><input type="checkbox" id="share" ${sdilena ? 'checked' : ''}> Vytvořit sdílenou kartu (učitel, CV, sítě)</label>
-      ${sdilena ? `<div class="linkbox"><code>${esc(PORTAL_URL + '#karta-' + id)}</code><button class="btn" data-copy="${esc(PORTAL_URL + '#karta-' + id)}">Kopírovat</button></div>
-        <p class="small"><a href="#karta-${esc(id)}">Zobrazit kartu</a></p>` : ''}
-    </section>`;
+      <p>Na bootcampu si vyzkoušíš práci v týmu na skutečném zadání.</p><a class="btn light" href="#">Přihlásit se na bootcamp</a> ${simTag}</section>`;
 }
 
 /* ---------- sdílená karta ---------- */
@@ -192,14 +190,14 @@ async function vUcitel(skolaId, tk) {
       <p style="margin-top:16px"><a href="#skola-${esc(skolaId)}">Souhrn za celou školu</a></p>`;
   const tA = kAvgAll(tr), sA = kAvgAll(vse.filter(h => h.skolaId));
   const diff = KEYS.slice().sort((a, b) => (tA[b] - sA[b]) - (tA[a] - sA[a])), silna = diff[0], podpora = diff[diff.length - 1];
-  const pr = pruchod(tr), sdileni = tr.filter(h => Role.smiVidetJednotlivce(h));
-  const podklad = `Třídnická hodina – výsledky náborové hry (${trida})\n1. Začněte tím, v čem je třída silná: ${K[silna].nazev}.\n2. Zdůrazněte, že výsledek není známka, ale mapa silných stránek.\n3. Nikoho nesrovnávejte, nečtěte jednotlivé výsledky.\n4. Slabina třídy je ${K[podpora].nazev.toLowerCase()}. Zařaďte do výuky: ${K[podpora].tip}\n5. Ukažte, kde se se silnými stránkami uplatní v práci: ${Data.UPLATNENI[silna].join(', ')}.\n6. Kdo chce, může svou kartu sdílet sám.`;
+  const pr = pruchod(tr);
+  const podklad = `Třídnická hodina – výsledky náborové hry (${trida})\n1. Začněte tím, v čem je třída silná: ${K[silna].nazev}.\n2. Zdůrazněte, že výsledek není známka, ale mapa silných stránek.\n3. Nikoho nesrovnávejte, nečtěte jednotlivé výsledky.\n4. Slabina třídy je ${K[podpora].nazev.toLowerCase()}. Zařaďte do výuky: ${K[podpora].tip}\n5. Ukažte, kde se se silnými stránkami uplatní v práci: ${Data.UPLATNENI[silna].join(', ')}.`;
   return head + `
     <div class="grid g4">
       <div class="card kpi"><div class="n">${tr.length}</div><div class="l">žáků hrálo</div></div>
       <div class="card kpi"><div class="n">${pct(dohr.length, tr.length)} %</div><div class="l">dohrálo (${dohr.length} z ${tr.length})</div></div>
       <div class="card kpi"><div class="n">${avg(tr.map(h => h.celkem.skore))} %</div><div class="l">průměrné skóre třídy</div></div>
-      <div class="card kpi"><div class="n">${sdileni.length}</div><div class="l">sdílí výsledek s vámi</div></div>
+      <div class="card kpi"><div class="n">${tr.length - dohr.length}</div><div class="l">otevřelo, ale nedohrálo</div></div>
     </div>
     <div class="grid g2" style="margin-top:16px">
       <section class="card"><h2>V čem je třída silná</h2>
@@ -213,9 +211,11 @@ async function vUcitel(skolaId, tk) {
       <section class="tipbox"><h3>Jak zlepšit hodiny</h3>
         <p style="white-space:pre-line;margin-bottom:12px">${esc(podklad.split('\n').slice(1).join('\n'))}</p>
         <button class="btn" data-copy="${esc(podklad)}">Kopírovat podklad na třídnickou hodinu</button></section>
-      <section class="card"><h3>Výsledky, které žáci sdílí</h3>
-        ${sdileni.length ? `<table><thead><tr><th>Žák</th><th>Silná stránka</th></tr></thead><tbody>${sdileni.map(h => `<tr><td>${esc(h.prezdivka)}</td><td>${esc(K[poradi(h)[0]].nazev)}</td></tr>`).join('')}</tbody></table>`
-          : '<p class="muted">Zatím nikdo nesdílí. Jednotlivé výsledky uvidíte, jen když je žák sám sdílí.</p>'}
+      <section class="card"><h3>Kde se třída uplatní</h3>
+        <p>Silná stránka třídy <strong>${esc(K[silna].nazev.toLowerCase())}</strong> sedí k oboru <strong>${esc(Data.OBORY[silna].obor)}</strong>.</p>
+        <div class="jobs">${Data.OBORY[silna].pozice.map(j => `<span class="job">${esc(j)}</span>`).join('')}</div>
+        <p style="margin-top:14px"><strong>Materiály k procvičení slabiny:</strong></p>
+        <div class="links">${Data.ZLEPSENI[podpora].odkazy.map(([t, u]) => `<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>
         <p class="small" style="margin-top:12px"><a href="#skola-${esc(skolaId)}">Souhrn za celou školu</a></p></section>
     </div>`;
 }
