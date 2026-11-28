@@ -78,7 +78,7 @@ main{padding:clamp(24px,4vw,48px) 0 64px}
 .tipbox h3{color:var(--gink)}
 .note{border-left:4px solid var(--warn);background:var(--warnbg);padding:14px 18px;border-radius:0 12px 12px 0}
 .steps{display:flex;gap:8px;margin:12px 0}.steps span{flex:1;height:10px;border-radius:99px;background:var(--line)}.steps span.on{background:var(--g2)}
-.funnel .row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.5em}
+.funnel .row{grid-template-columns:minmax(0,13em) minmax(0,1fr) auto}
 .share{border:2px solid var(--g2);border-radius:18px;padding:22px;background:linear-gradient(160deg,var(--soft),var(--card))}
 .switch{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-weight:600}
 .switch input{width:22px;height:22px;accent-color:var(--gbtn)}
@@ -158,7 +158,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-si
 @keyframes ringin{from{--p:0}}
 @media(prefers-reduced-motion:reduce){.ring{animation:none}}
 .num .pill{margin-top:0}
-@media(max-width:720px){.navl{display:none}.row .track{grid-column:1/-1;order:3}.funnel .row{grid-template-columns:minmax(0,1fr) 4.5em}.hide-m{display:none}.bub{width:calc(var(--s)*.74);height:calc(var(--s)*.74);font-size:12px;padding:6px}.bubbles{gap:6px;min-height:0}.bub b{font-size:18px}}
+@media(max-width:720px){.navl{display:none}.row .track{grid-column:1/-1;order:3}.funnel .row{grid-template-columns:minmax(0,1fr) auto}.hide-m{display:none}.bub{width:calc(var(--s)*.74);height:calc(var(--s)*.74);font-size:12px;padding:6px}.bubbles{gap:6px;min-height:0}.bub b{font-size:18px}}
 @media print{.sim,header.top,.strip,footer,.noprint{display:none!important}.card{box-shadow:none}}
 </style>
 </head>

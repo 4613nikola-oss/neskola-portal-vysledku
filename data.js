@@ -42,10 +42,10 @@ window.Data = (() => {
   const UPLATNENI = Object.fromEntries(Object.entries(OBORY).map(([k, v]) => [k, v.pozice]));
 
   /** 3 akty a 11 úkolů hry */
-  const AKTY = [
-    { nazev: 'Akt I',   ukoly: [['vitriny', 'Vitríny'], ['nahrobky', 'Náhrobky'], ['bludiste', 'Bludiště'], ['sochy', 'Sochy']] },
-    { nazev: 'Akt II',  ukoly: [['okna', 'Okna'], ['svicky', 'Svíčky'], ['krypta', 'Krypta']] },
-    { nazev: 'Akt III', ukoly: [['pismena', 'Písmena'], ['rytir', 'Rytíř'], ['parkour', 'Parkour'], ['klenoty', 'Korunovační klenoty']] }
+  const AKTY = [   // [klíč, název, kompetence, kterou úkol hlavně měří (předpoklad)]
+    { nazev: 'Akt I',   ukoly: [['vitriny', 'Vitríny', 'analyticke'], ['nahrobky', 'Náhrobky', 'logicke'], ['bludiste', 'Bludiště', 'reseni'], ['sochy', 'Sochy', 'analyticke']] },
+    { nazev: 'Akt II',  ukoly: [['okna', 'Okna', 'logicke'], ['svicky', 'Svíčky', 'uceni'], ['krypta', 'Krypta', 'reseni']] },
+    { nazev: 'Akt III', ukoly: [['pismena', 'Písmena', 'analyticke'], ['rytir', 'Rytíř', 'zodpovednost'], ['parkour', 'Parkour', 'uceni'], ['klenoty', 'Korunovační klenoty', 'zodpovednost']] }
   ];
 
   /**

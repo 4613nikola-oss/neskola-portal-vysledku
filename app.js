@@ -170,10 +170,19 @@ async function vKarta(id) {
 
 /* ---------- průchod hrou po úkolech (pro souhrny) ---------- */
 function pruchod(hraci) {
-  const rowsHtml = VSECHNY_UKOLY.map(([u, nazev]) => ({ label: nazev, v: pct(hraci.filter(h => h.ukoly[u] != null).length, hraci.length) }));
+  const data = VSECHNY_UKOLY.map(([u, nazev, k]) => {
+    const doslo = hraci.filter(h => h.ukoly[u] != null);
+    return { u, nazev, k, doslo: pct(doslo.length, hraci.length), prumer: avg(doslo.map(h => h.ukoly[u])) };
+  });
   let maxDrop = 0, kde = null;
-  rowsHtml.forEach((r, i) => { if (i && rowsHtml[i - 1].v - r.v > maxDrop) { maxDrop = rowsHtml[i - 1].v - r.v; kde = r.label; } });
-  return { html: rows(rowsHtml), kde };
+  data.forEach((r, i) => { if (i && data[i - 1].doslo - r.doslo > maxDrop) { maxDrop = data[i - 1].doslo - r.doslo; kde = r; } });
+  const nejslabsi = data.filter(r => r.prumer != null).sort((a, b) => a.prumer - b.prumer)[0];
+  const html = `<p>${kde ? `Nejvíc žáků skončilo před úkolem <strong>${esc(kde.nazev)}</strong>. ` : ''}Nejhůř šel úkol <strong>${esc(nejslabsi.nazev)}</strong>
+      (${nejslabsi.prumer} %), který měří <strong>${esc(K[nejslabsi.k].nazev.toLowerCase())}</strong>.</p>
+    <div class="tipbox warm" style="margin-bottom:12px"><strong>Co s tím:</strong> ${esc(Data.ZLEPSENI[nejslabsi.k].kroky[0])}</div>`
+    + rows(data.map(r => ({ label: r.nazev, v: r.prumer, sub: `měří ${esc(K[r.k].nazev.toLowerCase())}<br>došlo ${r.doslo} % žáků` })))
+    + `<p class="small muted" style="margin-top:8px">Procento v kolečku = průměrný výsledek žáků v úkolu. „Došlo“ = kolik žáků se k úkolu dostalo.</p>`;
+  return { html, kde: kde?.nazev };
 }
 
 /* ---------- učitel ---------- */
@@ -203,9 +212,8 @@ async function vUcitel(skolaId, tk) {
       <section class="card"><h2>V čem je třída silná</h2>
         <p>Nejvíc nad průměrem škol: <strong>${esc(K[silna].nazev)}</strong>. Nejvíc podpory: <strong>${esc(K[podpora].nazev.toLowerCase())}</strong>.</p>
         ${radar([{ vals: sA, cls: 'avg' }, { vals: tA, cls: 'me' }], 'Profil třídy proti průměru škol')}${radarLegend('třída ' + trida, 'průměr všech škol')}</section>
-      <section class="card funnel"><h2>Kde žáci odpadají</h2>
-        <p>${pr.kde ? `Nejvíc žáků skončilo před úkolem <strong>${esc(pr.kde)}</strong>.` : 'Všichni žáci došli do konce.'}</p>${pr.html}
-        <p class="small muted" style="margin-top:8px">Podíl žáků, kteří se k úkolu dostali.</p></section>
+      <section class="card funnel"><h2>Úkoly: kde žáci odpadají a co jim nejde</h2>
+        ${pr.html}</section>
     </div>
     <div class="grid g2" style="margin-top:16px">
       <section class="tipbox"><h3>Jak zlepšit hodiny</h3>
@@ -262,7 +270,7 @@ async function vTym() {
         ${skup.map(g => `<tr><td>${g.href ? `<a href="${esc(g.href)}">${esc(g.n)}</a>` : esc(g.n)}</td><td class="r">${g.x.length}</td><td class="r">${pct(g.x.filter(h => h.dokonceno).length, g.x.length)} %</td><td class="r">${avg(g.x.map(h => h.celkem.skore))} %</td></tr>`).join('')}
       </tbody></table><p class="small muted" style="margin-top:10px">Žádný žebříček jednotlivců, jen souhrny.</p>
       ${radar([{ vals: kAvgAll(dohr), cls: 'me' }], 'Průměrný profil hráčů')}${radarLegend('průměr všech hráčů', '')}</section>
-      <section class="card funnel"><h2>Průchod hrou</h2><p>Největší odpad před úkolem <strong>${esc(pr.kde || '–')}</strong>.</p>${pr.html}</section>
+      <section class="card funnel"><h2>Průchod hrou a úkoly</h2>${pr.html}</section>
     </div>
     <section class="tipbox" style="margin-top:16px"><h3>Náhled: jak to vidí ostatní</h3>
       <p class="linkbox" style="gap:8px 18px">
