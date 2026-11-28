@@ -17,6 +17,15 @@ window.Data = (() => {
     analyticke:   { nazev: 'Analytické myšlení',  kratce: 'Analýza',    silna: 'V datech a detailech vidíš souvislosti.',         tip: 'Udělej si v Google Sheets tabulku vlastních výdajů a graf.' }
   };
 
+  /** Kde se může žák s danou silnou stránkou uplatnit (předpoklad) */
+  const UPLATNENI = {
+    logicke: ['Programátor/ka', 'Tester/ka softwaru'],
+    reseni: ['Vývojář/ka', 'IT podpora'],
+    zodpovednost: ['Projektový manažer/ka', 'Tester/ka softwaru'],
+    uceni: ['Junior vývojář/ka', 'IT podpora'],
+    analyticke: ['Datový analytik/čka', 'Business analytik/čka']
+  };
+
   /** 3 akty a 11 úkolů hry */
   const AKTY = [
     { nazev: 'Akt I',   ukoly: [['vitriny', 'Vitríny'], ['nahrobky', 'Náhrobky'], ['bludiste', 'Bludiště'], ['sochy', 'Sochy']] },
@@ -40,7 +49,7 @@ window.Data = (() => {
   const pasmoUkolu = s => s >= 90 ? { t: 'Výjimečné', c: 'top' } : s >= 60 ? { t: 'Silné', c: 'ok' } : s >= 50 ? { t: 'Dobré', c: 'mid' } : { t: 'K procvičení', c: 'dev' };
 
   return {
-    KOMPETENCE, AKTY, pasmo, pasmoSkore, pasmoUkolu,
+    KOMPETENCE, UPLATNENI, AKTY, pasmo, pasmoSkore, pasmoUkolu,
     BETA_KOD: '1234',          // fiktivní přístupový kód beta verze
     BETA_HRAC: '123402',       // koho kód 1234 otevře
     PRAH_SOUHRNU: 5,           // souhrn třídy až od 5 hráčů (ochrana nezletilých)

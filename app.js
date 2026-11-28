@@ -135,6 +135,10 @@ async function vStudent(id) {
         <p style="margin:0"><strong>${esc(K[por[1]].nazev)}:</strong> ${esc(K[por[1]].silna)}</p></section>
       <section class="tipbox warm"><h3>Prostor ke zlepšení</h3><p><strong>${esc(K[slaba].nazev)}:</strong> ${esc(K[slaba].tip)}</p></section>
     </div>
+    <section class="card" style="margin-top:16px"><h2>Kde se můžeš uplatnit</h2>
+      <p class="small muted">Podle tvých dvou nejsilnějších stránek. Je to inspirace, ne verdikt.</p>
+      <div class="jobs">${[...new Set([...Data.UPLATNENI[top], ...Data.UPLATNENI[por[1]]])].map(j => `<span class="job">${esc(j)}</span>`).join('')}</div>
+    </section>
     <section class="cta"><h2>Chceš se v IT posunout dál? Přidej se do řad IT NeŠkoly!</h2>
       <p>Na bootcampu si vyzkoušíš práci v týmu na skutečném zadání.</p><a class="btn light" href="#">Přihlásit se na bootcamp</a> ${simTag}</section>
     <section class="share"><h3>Sdílej, jen když chceš</h3>
@@ -181,7 +185,7 @@ async function vUcitel(skolaId, tk) {
   const tA = kAvgAll(tr), sA = kAvgAll(vse.filter(h => h.skolaId));
   const diff = KEYS.slice().sort((a, b) => (tA[b] - sA[b]) - (tA[a] - sA[a])), silna = diff[0], podpora = diff[diff.length - 1];
   const pr = pruchod(tr), sdileni = tr.filter(h => Role.smiVidetJednotlivce(h));
-  const podklad = `Třídnická hodina – výsledky náborové hry (${trida})\n1. Začněte tím, v čem je třída silná: ${K[silna].nazev}.\n2. Zdůrazněte, že výsledek není známka, ale mapa silných stránek.\n3. Nikoho nesrovnávejte, nečtěte jednotlivé výsledky.\n4. Krátká aktivita na ${K[podpora].nazev.toLowerCase()}: ${K[podpora].tip}\n5. Kdo chce, může svou kartu sdílet sám.`;
+  const podklad = `Třídnická hodina – výsledky náborové hry (${trida})\n1. Začněte tím, v čem je třída silná: ${K[silna].nazev}.\n2. Zdůrazněte, že výsledek není známka, ale mapa silných stránek.\n3. Nikoho nesrovnávejte, nečtěte jednotlivé výsledky.\n4. Slabina třídy je ${K[podpora].nazev.toLowerCase()}. Zařaďte do výuky: ${K[podpora].tip}\n5. Ukažte, kde se se silnými stránkami uplatní v práci: ${Data.UPLATNENI[silna].join(', ')}.\n6. Kdo chce, může svou kartu sdílet sám.`;
   return head + `
     <div class="grid g4">
       <div class="card kpi"><div class="n">${tr.length}</div><div class="l">žáků hrálo</div></div>
@@ -198,7 +202,7 @@ async function vUcitel(skolaId, tk) {
         <p class="small muted" style="margin-top:8px">Podíl žáků, kteří se k úkolu dostali.</p></section>
     </div>
     <div class="grid g2" style="margin-top:16px">
-      <section class="tipbox"><h3>Jak s výsledky pracovat v hodině</h3>
+      <section class="tipbox"><h3>Jak zlepšit hodiny</h3>
         <p style="white-space:pre-line;margin-bottom:12px">${esc(podklad.split('\n').slice(1).join('\n'))}</p>
         <button class="btn" data-copy="${esc(podklad)}">Kopírovat podklad na třídnickou hodinu</button></section>
       <section class="card"><h3>Výsledky, které žáci sdílí</h3>
