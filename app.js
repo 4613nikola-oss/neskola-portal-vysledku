@@ -185,6 +185,24 @@ function pruchod(hraci) {
   return { html, kde: kde?.nazev };
 }
 
+/* ---------- kde se hráči zasekli a proč (souhrn bez jmen) ---------- */
+function zaseknuti(hraci) {
+  const data = VSECHNY_UKOLY.map(([u, nazev, k]) => {
+    const doslo = hraci.filter(h => h.ukoly[u] != null);
+    return { nazev, k, doslo: doslo.length, prumer: avg(doslo.map(h => h.ukoly[u])) };
+  });
+  let maxDrop = 0, stop = null;
+  data.forEach((r, i) => { if (i && data[i - 1].doslo - r.doslo > maxDrop) { maxDrop = data[i - 1].doslo - r.doslo; stop = { ...r, odpadlo: maxDrop }; } });
+  const slaby = data.filter(r => r.prumer != null).sort((a, b) => a.prumer - b.prumer)[0];
+  const nedohr = hraci.filter(h => !h.dokonceno).length;
+  return `<div class="zas">
+    <div class="zas-n"><strong>${nedohr}</strong> z ${hraci.length} nedohrálo</div>
+    ${stop ? `<p><strong>Kde se zasekli:</strong> před úkolem ${esc(stop.nazev)} ${stop.odpadlo === 1 ? 'skončil 1 hráč' : stop.odpadlo < 5 ? `skončili ${stop.odpadlo} hráči` : `skončilo ${stop.odpadlo} hráčů`}. Úkol měří ${esc(K[stop.k].nazev.toLowerCase())}.</p>` : '<p><strong>Kde se zasekli:</strong> nikde, všichni došli do konce.</p>'}
+    <p><strong>Co nejde:</strong> nejhůř šel úkol ${esc(slaby.nazev)} (${slaby.prumer} %), měří ${esc(K[slaby.k].nazev.toLowerCase())}.</p>
+    <p><strong>Pravděpodobný důvod:</strong> slabší ${esc(K[(stop || slaby).k].nazev.toLowerCase())}. ${esc(Data.ZLEPSENI[(stop || slaby).k].kroky[0])}</p>
+  </div>`;
+}
+
 /* ---------- učitel ---------- */
 async function vUcitel(skolaId, tk) {
   const s = (await Data.nactiSkoly()).find(x => x.skolaId === skolaId);
@@ -267,8 +285,9 @@ async function vTym() {
     </div>
     <div class="grid g2" style="margin-top:16px">
       <section class="card"><h2>Podle škol</h2><table><thead><tr><th>Skupina</th><th class="r">Hrálo</th><th class="r">Dohrálo</th><th class="r">Skóre</th></tr></thead><tbody>
-        ${skup.map(g => `<tr><td>${g.href ? `<a href="${esc(g.href)}">${esc(g.n)}</a>` : esc(g.n)}</td><td class="r">${g.x.length}</td><td class="r">${pct(g.x.filter(h => h.dokonceno).length, g.x.length)} %</td><td class="r">${avg(g.x.map(h => h.celkem.skore))} %</td></tr>`).join('')}
-      </tbody></table><p class="small muted" style="margin-top:10px">Žádný žebříček jednotlivců, jen souhrny.</p>
+        ${skup.map(g => `<tr><td><button class="rowlink" data-open="det-${skup.indexOf(g)}">${esc(g.n)}</button></td><td class="r">${g.x.length}</td><td class="r">${pct(g.x.filter(h => h.dokonceno).length, g.x.length)} %</td><td class="r">${avg(g.x.map(h => h.celkem.skore))} %</td></tr>`).join('')}
+      </tbody></table><p class="small muted" style="margin-top:10px">Žádný žebříček jednotlivců, jen souhrny. Rozklikni skupinu:</p>
+      ${skup.map((g, i) => `<details class="det" id="det-${i}"><summary>${esc(g.n)}: kde se zasekli a proč</summary>${zaseknuti(g.x)}</details>`).join('')}
       ${radar([{ vals: kAvgAll(dohr), cls: 'me' }], 'Průměrný profil hráčů')}${radarLegend('průměr všech hráčů', '')}</section>
       <section class="card funnel"><h2>Průchod hrou a úkoly</h2>${pr.html}</section>
     </div>
@@ -336,6 +355,8 @@ document.getElementById('roles').addEventListener('click', e => {
   if (location.hash === cil) route(); else location.hash = cil;
 });
 app.addEventListener('click', async e => {
+  const o = e.target.closest('[data-open]');
+  if (o) { const d = document.getElementById(o.dataset.open); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } return; }
   const d = e.target.closest('[data-demo]');
   if (d) { Role.prihlas({ ...Role.DEMO[d.dataset.demo] }); location.hash = Role.domov(); return; }
   const c = e.target.closest('[data-copy]');
