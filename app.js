@@ -45,7 +45,7 @@ function radar(series, label) {
   }).join('');
   return `<svg viewBox="0 0 360 300" class="radar" role="img" aria-label="${esc(label)}"><g transform="translate(${cx},${cy})">${grid}${polys}${labels}</g></svg>`;
 }
-const radarLegend = (a, b) => `<div class="legend"><span><i class="me"></i>${esc(a)}</span><span><i class="av"></i>${esc(b)}</span></div>`;
+const radarLegend = (a, b) => `<div class="legend"><span><i class="me"></i>${esc(a)}</span>${b ? `<span><i class="av"></i>${esc(b)}</span>` : ''}</div>`;
 
 /* ---------- řádky s animovanými pruhy ---------- */
 function rows(items, legend) {
