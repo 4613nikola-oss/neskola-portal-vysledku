@@ -26,7 +26,7 @@
 
 [![Zadání](https://img.shields.io/badge/1-Zad%C3%A1n%C3%AD%20%E2%86%93-2f5f17?style=for-the-badge)](#zadání)
 [![Postup](https://img.shields.io/badge/2-Postup%20%E2%86%93-2f5f17?style=for-the-badge)](#postup)
-[![Výzkum](https://img.shields.io/badge/3-V%C3%BDzkum%20%E2%86%93-2f5f17?style=for-the-badge)](#výzkum)
+[![Brainstorming](https://img.shields.io/badge/3-Brainstorming%20%E2%86%93-2f5f17?style=for-the-badge)](#brainstorming)
 [![Problém a cíl](https://img.shields.io/badge/4-Probl%C3%A9m%20a%20c%C3%ADl%20%E2%86%93-2f5f17?style=for-the-badge)](#problém-a-cíl)
 [![Návrh](https://img.shields.io/badge/5-N%C3%A1vrh%20%E2%86%93-568a35?style=for-the-badge)](#návrh)
 [![Řešení: student](https://img.shields.io/badge/6-%C5%98e%C5%A1en%C3%AD%3A%20student%20%E2%86%93-568a35?style=for-the-badge)](#řešení-student)
@@ -63,17 +63,20 @@ Portál s výsledky náborové hry dnes slouží jen týmu IT NeŠkoly. $\color{
 
 | Krok | Co jsem dělala |
 |:--|:--|
-| ![1](https://img.shields.io/badge/1-Zad%C3%A1n%C3%AD-2f5f17?style=flat-square&labelColor=2f5f17) | sepsala jsem, co portál musí umět a jaká pravidla platí |
-| ![2](https://img.shields.io/badge/2-V%C3%BDzkum-2f5f17?style=flat-square&labelColor=2f5f17) | z e-mailu s výsledky jsem odvodila strukturu dat |
-| ![3](https://img.shields.io/badge/3-Brainstorming-568a35?style=flat-square&labelColor=568a35) | v Miru: kdo výsledky čte a co potřebuje |
-| ![4](https://img.shields.io/badge/4-Prototyp-568a35?style=flat-square&labelColor=568a35) | web jsem postavila s pomocí AI a průběžně upravovala |
-| ![5](https://img.shields.io/badge/5-Zve%C5%99ejn%C4%9Bn%C3%AD-7ab648?style=flat-square&labelColor=7ab648) | GitHub Pages, odkaz a QR kód pro kohokoli |
+| ![1](https://img.shields.io/badge/1-Zad%C3%A1n%C3%AD-2f5f17?style=flat-square&labelColor=2f5f17) | přečetla jsem si zadání: co má portál umět a jaká pravidla platí |
+| ![2](https://img.shields.io/badge/2-Research%20konkurence-2f5f17?style=flat-square&labelColor=2f5f17) | podívala jsem se, jak to dělají jiní, inspirovala mě třeba estonská Kood/Jõhvi |
+| ![3](https://img.shields.io/badge/3-Brainstorming-2f5f17?style=flat-square&labelColor=2f5f17) | v Miru: problémy, cílová skupina a nápady |
+| ![4](https://img.shields.io/badge/4-Ot%C3%A1zky%20%C5%99editeli-568a35?style=flat-square&labelColor=568a35) | než jsem začala stavět, ptala jsem se osobně ředitele IT NeŠkoly |
+| ![5](https://img.shields.io/badge/5-Aplikace%20a%20vizu%C3%A1l-568a35?style=flat-square&labelColor=568a35) | web a jeho vzhled jsem postavila s pomocí AI a průběžně upravovala |
+| ![6](https://img.shields.io/badge/6-Sd%C3%ADlen%C3%AD-568a35?style=flat-square&labelColor=568a35) | GitHub, GitHub Pages, odkaz a QR kód pro kohokoli |
+| ![7](https://img.shields.io/badge/7-Test-7ab648?style=flat-square&labelColor=7ab648) | hned potom to na svém mobilu vyzkoušel můj spolusedící |
+| ![8](https://img.shields.io/badge/8-Prezentace-7ab648?style=flat-square&labelColor=7ab648) | nakonec jsem vše shrnula do prezentace |
 
 $\color{#2f5f17}{\textsf{\textbf{Kde je co uložené:}}}$ ![Miro](https://img.shields.io/badge/Miro-brainstorming-2f5f17?style=flat-square&labelColor=2f5f17) ![GitHub](https://img.shields.io/badge/GitHub-k%C3%B3d%2C%20data%2C%20prezentace-2f5f17?style=flat-square&labelColor=2f5f17) ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-%C5%BEiv%C3%BD%20web-2f5f17?style=flat-square&labelColor=2f5f17)
 
 <br>
 
-## Výzkum
+## Brainstorming
 
 <img src="case-study/slides/slide-3.jpg" alt="Štítky z brainstormingu" width="100%">
 
@@ -187,7 +190,7 @@ $\color{#2f5f17}{\textsf{\textbf{Barvy koleček podle procent:}}}$ ![pod 50 %](h
 | ![6](https://img.shields.io/badge/6-7ab648?style=flat-square&labelColor=7ab648) | co měří každý úkol, „kde se zasekli a proč“, studium na IT NeŠkole |
 | ![7](https://img.shields.io/badge/7-2f5f17?style=flat-square&labelColor=2f5f17) | case study a tohle README |
 
-Po každém kole jsem web prošla očima studenta, učitele a IT NeŠkoly a upravila, co nedávalo smysl. Hotový web jsem nakonec dala vyzkoušet sousedovi na jeho vlastním mobilu, abych ověřila, že vše funguje i na cizím telefonu.
+Po každém kole jsem web prošla očima studenta, učitele a IT NeŠkoly a upravila, co nedávalo smysl. Hned jak byl web a QR kód hotový, dala jsem ho vyzkoušet spolusedícímu na jeho vlastním mobilu, abych ověřila, že vše funguje i na cizím telefonu.
 
 <br>
 
