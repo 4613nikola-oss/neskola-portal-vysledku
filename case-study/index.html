@@ -47,10 +47,17 @@ p{margin:0 0 .8em}a{color:var(--g2)}
 /* čísla */
 .stats{background:var(--soft);padding:clamp(40px,6vw,72px) 0}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
-.stat{background:#fff;border-radius:18px;padding:22px;box-shadow:var(--sh)}
-.stat b{display:block;font-size:clamp(36px,4.6vw,52px);font-weight:900;color:var(--g2);line-height:1}.stat span{color:var(--mute);font-size:15px}
-.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
-.learn div{background:#fff;border-radius:18px;padding:20px;box-shadow:var(--sh)}.learn b{display:block;color:var(--g);font-size:19px;margin-bottom:4px}
+.stat{background:#fff;border-radius:18px;padding:22px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--g2)}
+.stat b{display:block;font-size:clamp(36px,4.6vw,52px);font-weight:900;color:var(--g2);line-height:1}.stat span{color:var(--mute);font-size:15px;line-height:1.4}
+.sum{align-items:stretch}
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px;align-items:stretch}
+.learn>div{background:#fff;border-radius:18px;padding:22px;box-shadow:var(--sh);border-top:5px solid var(--g)}
+.learn>.c2{border-top-color:var(--g2)}.learn>.c3{border-top-color:var(--g3)}
+.learn b{display:flex;align-items:center;gap:10px;color:var(--g);font-size:19px;margin-bottom:10px}
+.learn i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--g);font-size:16px;flex:none}
+.learn ul{margin:0;padding:0;list-style:none}
+.learn li{position:relative;padding-left:18px;font-size:16px;line-height:1.45;margin:0 0 8px}
+.learn li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--g3)}
 .end{background:var(--g);color:#fff;padding:clamp(44px,6vw,80px) 0;text-align:center}
 .end .btns{justify-content:center;margin-top:20px}
 footer{padding:22px 0;color:var(--mute);font-size:14px;text-align:center}
@@ -82,12 +89,12 @@ footer{padding:22px 0;color:var(--mute);font-size:14px;text-align:center}
 
 <main class="story"><div class="wrap">
   <section class="chapter reveal">
-    <div><span class="label">Postup</span><h2>Zadání, výzkum, brainstorming, prototyp, zveřejnění</h2>
-      <p>Pět kroků za tři hodiny. Brainstorming v Miru, kód a data na GitHubu, živý web na GitHub Pages.</p></div>
+    <div><span class="label">Postup</span><h2>Od zadání a researche až po prezentaci</h2>
+      <p>Zadání, research konkurence, brainstorming, otázky řediteli IT NeŠkoly, aplikace a vizuál, sdílení přes GitHub a QR kód, test se spolusedícím a nakonec prezentace.</p></div>
     <figure class="slide"><img src="slides/slide-2.jpg" alt="Slide: Jak jsem postupovala" loading="lazy"></figure>
   </section>
   <section class="chapter reveal">
-    <div><span class="label">Výzkum</span><h2>Kdo výsledky čte a co potřebuje</h2>
+    <div><span class="label">Brainstorming</span><h2>Kdo výsledky čte a co potřebuje</h2>
       <p>Student chce vědět, co výsledek znamená a co dál. Učitel chce zlepšit hodiny. Pravidla chrání nezletilé.</p></div>
     <figure class="slide"><img src="slides/slide-3.jpg" alt="Slide: štítky z brainstormingu" loading="lazy"></figure>
   </section>
@@ -115,16 +122,26 @@ footer{padding:22px 0;color:var(--mute);font-size:14px;text-align:center}
 
 <section class="stats"><div class="wrap">
   <span class="label">V číslech</span><h2>Co vzniklo za 3 hodiny</h2>
-  <div class="grid4">
+  <div class="grid4 sum">
     <div class="stat"><b>3 h</b><span>od zadání po poslední úpravu</span></div>
     <div class="stat"><b>3</b><span>pohledy: student, učitel, NeŠkola</span></div>
-    <div class="stat"><b>11</b><span>úkolů hry, u každého co měří</span></div>
-    <div class="stat"><b>8</b><span>slidů prezentace na 3 minuty</span></div>
+    <div class="stat"><b>11</b><span>úkolů hry s popisem, co měří</span></div>
+    <div class="stat"><b>8</b><span>slidů na 3 minuty</span></div>
   </div>
   <div class="learn">
-    <div><b>Co se povedlo</b>Ze zadání a e-mailu s výsledky živý web, který si kdokoli otevře přes QR kód.</div>
-    <div><b>Co jsem se naučila</b>Rychle iterovat: po každém kole jsem web prošla očima studenta a učitele a upravila. Hotový web jsem pak dala vyzkoušet sousedovi na jeho vlastním mobilu, jestli všechno funguje i na cizím telefonu.</div>
-    <div><b>Co dál</b>Stáže u firem, skutečná data a přihlášení, testování s uživateli, vývoj v čase, další hra.</div>
+    <div class="c1"><b><i>✓</i>Co se povedlo</b><ul>
+      <li>živý web ze zadání a e-mailu s výsledky</li>
+      <li>otevře ho kdokoli přes odkaz nebo QR kód</li>
+      <li>učitel vidí jen souhrny za třídu</li></ul></div>
+    <div class="c2"><b><i>★</i>Co jsem se naučila</b><ul>
+      <li>rychle iterovat a po každém kole upravit</li>
+      <li>dívat se očima studenta i učitele</li>
+      <li>testovat hned: spolusedící zkusil web na svém mobilu</li></ul></div>
+    <div class="c3"><b><i>→</i>Co dál</b><ul>
+      <li>spolupráce s firmami na praxi</li>
+      <li>skutečná data a přihlášení</li>
+      <li>testování s uživateli a vývoj v čase</li>
+      <li>další hra, která změří zlepšení</li></ul></div>
   </div>
 </div></section>
 
